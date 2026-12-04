@@ -1,6 +1,12 @@
-@FTELMarket_HostAddress = http://localhost:5283
+@FTELMarket_HostAddress = http://localhost:5082
 
-GET {{FTELMarket_HostAddress}}/weatherforecast/
+### 1. Synchroniser les clients depuis flaky-api
+POST {{FTELMarket_HostAddress}}/api/customers/sync
+
+### 2. Lister les clients enregistrés en base
+GET {{FTELMarket_HostAddress}}/api/customers
 Accept: application/json
-
-###
+### 3. Synchroniser les produits depuis flaky-api
+POST {{FTELMarket_HostAddress}}/api/products-sync
+### 4. Synchroniser les commandes depuis flaky-api
+POST {{FTELMarket_HostAddress}}/api/orders-sync
